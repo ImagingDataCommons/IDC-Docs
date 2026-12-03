@@ -49,7 +49,7 @@ flowchart TB
 
 Let's start with the overall principles of how we organize data in IDC.
 
-IDC brings you (as of v23) over 95 TB of publicly available DICOM images and image-derived content. We share those with you as DICOM files, and those DICOM files are available in cloud-based **storage buckets** - both in Google and AWS.&#x20;
+As of release v25, IDC brings you about 100 TB of publicly available DICOM images and image-derived content. We share those with you as DICOM files, and those DICOM files are available in cloud-based **storage buckets** - both in Google and AWS.&#x20;
 
 Sharing just the files, however, is not particularly helpful. With that much data, it is no longer practical to just download all of those files to later sort through them to select those you need.&#x20;
 
@@ -73,13 +73,73 @@ Currently all DICOM files are maintained in buckets that allow for free egress w
 
 <figure><img src="../../.gitbook/assets/v21_gcs_bucket_breakdown.png" alt="" width="375"><figcaption></figcaption></figure>
 
-<table><thead><tr><th>Data category</th><th width="424.5574951171875">Cloud provider and bucket name</th></tr></thead><tbody><tr><td>Data covered by a non-restrictive license (CC-BY or like) and not labeled as such that <strong>may</strong> contain head scans. This category contains >90% of the data in IDC.</td><td><strong>AWS</strong>: <code>idc-open-data</code><br><strong>GCS</strong>: <code>idc-open-data</code><br>(until IDC v19, we utilized GCS bucket <code>public-datasets-idc</code> before it was superseded by <code>idc-open-data</code>)</td></tr><tr><td>Collections that <strong>may</strong> contain head scans. This is done for the collections that were labeled as such by TCIA, in case there is a change in policy and we need to treat such images in any special way in the future.</td><td><strong>AWS</strong>: <code>idc-open-data-two</code><br><strong>GCS</strong>: <code>idc-open-idc1</code></td></tr><tr><td>Data that is covered by a license that restricts commercial use (CC-NC). Note that the license information is available programmatically at the granularity of the individual files, as explained in <a href="../licensing.md">Licensing and attribution</a> - you should not rely on the bucket name to determine the license, since the correspondence between the two is not exact!</td><td><strong>AWS</strong>: <code>idc-open-data-cr</code><br><strong>GCS</strong>: <code>idc-open-cr</code></td></tr></tbody></table>
+<table><thead><tr><th>Data category</th><th width="424.5574951171875">Cloud provider and bucket name</th></tr></thead><tbody><tr><td>Data covered by a non-restrictive license (CC BY or similar), from collections that are not labeled as possibly containing head scans. This category contains >90% of the data in IDC.</td><td><strong>AWS</strong>: <code>idc-open-data</code><br><strong>GCS</strong>: <code>idc-open-data</code><br>(until IDC v19, the GCS copy of this data was in the bucket <code>public-datasets-idc</code>. That bucket no longer exists, so URLs that point to it no longer work.)</td></tr><tr><td>Collections that <strong>may</strong> contain head scans. This is done for the collections that were labeled as such by TCIA, in case there is a change in policy and we need to treat such images in any special way in the future.</td><td><strong>AWS</strong>: <code>idc-open-data-two</code><br><strong>GCS</strong>: <code>idc-open-idc1</code></td></tr><tr><td>Data that is covered by a license that restricts commercial use (CC-NC). Note that the license information is available programmatically at the granularity of the individual files, as explained in <a href="../licensing.md">Licensing and attribution</a> - you should not rely on the bucket name to determine the license, since the correspondence between the two is not exact!</td><td><strong>AWS</strong>: <code>idc-open-data-cr</code><br><strong>GCS</strong>: <code>idc-open-cr</code></td></tr></tbody></table>
 
-Within each bucket files are organized in folders, each folder containing files corresponding to a single DICOM series. On ingestion, we assign each DICOM series and each DICOM instance a UUID, in order to be able to support [data versioning](../data-versioning.md) (when needed). These UUIDs are available in our metadata indices, and are used to organize the content of the buckets: for each version of a DICOM instance having instance UUID `instance_uuid` in a version of a series version having UUID `series_uuid`, the file name is:
+Within each bucket files are organized in folders, each folder containing files corresponding to a single DICOM series. On ingestion, we assign each DICOM series and each DICOM instance a UUID, in order to be able to support [data versioning](../data-versioning.md) (when needed). These UUIDs are available in our metadata indices, and are used to organize the content of the buckets: for a version of a DICOM instance with UUID `instance_uuid`, in a version of a series with UUID `series_uuid`, the file name is:
 
 `<series_uuid>/<instance_uuid>.dcm`
 
-Corresponding files have the same object name in GCS and S3, though the name of the containing buckets will be different.
+Corresponding files have the same object name in GCS and S3, though the bucket names can differ between the two clouds (see the table above).
+
+### Accessing the buckets from a web browser (CORS)
+
+A web page can read a file from another domain only if the server holding that file allows it, using [cross-origin resource sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) headers. If the server doesn't allow it, the browser blocks the response, even though the file itself is public. This matters if you are writing a web application, such as a viewer, that fetches IDC files directly from the buckets.
+
+What to expect from each bucket:
+
+| Buckets | URL to use from a web page | Cross-origin requests |
+| --- | --- | --- |
+| AWS: `idc-open-data`, `idc-open-data-two`, `idc-open-data-cr` | `https://<bucket>.s3.amazonaws.com/<series_uuid>/<instance_uuid>.dcm` | Allowed from any origin |
+| GCS: `idc-open-data`, `idc-open-idc1`, `idc-open-cr` | `https://storage.googleapis.com/storage/v1/b/<bucket>/o/<series_uuid>%2F<instance_uuid>.dcm?alt=media` (JSON API) | Allowed from any origin |
+| GCS: `idc-open-data`, `idc-open-idc1`, `idc-open-cr` | `https://storage.googleapis.com/<bucket>/<series_uuid>/<instance_uuid>.dcm` (XML API) | Not supported: browsers block the response |
+| AWS: `idc-open-metadata` (the [Parquet exports](#parquet-files-available-via-a-cloud-bucket) of the metadata) | `https://idc-open-metadata.s3.amazonaws.com/<path>` | Not supported: browsers block the response |
+
+**AWS buckets are the simplest choice for web applications.** To turn an S3 URL returned by `idc-index` (for example, from the `series_aws_url` column) into a URL a browser can fetch, replace `s3://<bucket>/` with `https://<bucket>.s3.amazonaws.com/`. The three AWS buckets that hold DICOM files use this CORS configuration:
+
+```json
+[
+  {
+    "AllowedHeaders": ["Range"],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedOrigins": ["*"],
+    "ExposeHeaders": ["Content-Range", "Content-Length", "Accept-Ranges"],
+    "MaxAgeSeconds": 86400
+  }
+]
+```
+
+In practice, this means:
+
+* You can send `GET` and `HEAD` requests from a page on any domain, including `localhost`.
+* You can add a `Range` header to read part of a file, such as the DICOM header or a single frame of a large slide. The response is `206 Partial Content`, and its `Content-Range` header gives the total size of the file.
+* `Range` is the only request header you can add. A request that adds any other header that is not [CORS-safelisted](https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header), such as `Authorization` or a custom header, fails. The buckets are public, so no `Authorization` header is needed.
+* Your script can read the `Content-Range`, `Content-Length` and `Accept-Ranges` response headers, plus the ones browsers always expose (such as `Content-Type` and `Last-Modified`). It cannot read `ETag`.
+* Requests must not include credentials: leave `credentials` at its default in `fetch`, and don't set `withCredentials` in `XMLHttpRequest`.
+
+For example, to read the first 132 bytes of a file (the DICOM preamble and the `DICM` prefix):
+
+```javascript
+const url = "https://idc-open-data.s3.amazonaws.com/e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm";
+const response = await fetch(url, { headers: { Range: "bytes=0-131" } });
+console.log(response.status);                       // 206
+console.log(response.headers.get("Content-Range")); // bytes 0-131/3308170
+```
+
+**GCS buckets work only through the JSON API.** Google applies a bucket's CORS configuration only to the XML API, and the JSON API accepts cross-origin requests from any origin whatever the bucket's configuration ([Google Cloud documentation](https://cloud.google.com/storage/docs/cross-origin)). The IDC GCS buckets do not allow cross-origin requests on the XML API, so from a web page use the JSON API URL shown in the table. In that URL, the `/` between the series and instance UUIDs must be encoded as `%2F`, and `?alt=media` returns the content of the file rather than its object metadata. The JSON API also accepts `Range` requests.
+
+**The Parquet metadata cannot be read from a web page.** The `idc-open-metadata` bucket does not allow cross-origin requests from arbitrary origins. Query those files from a script or a server instead, as shown in the [DuckDB example](#parquet-files-available-via-a-cloud-bucket) below.
+
+To check what a bucket returns for your page's origin, send the same preflight request the browser sends, and look for `Access-Control-Allow-Origin` in the response:
+
+{% code overflow="wrap" %}
+```bash
+curl -s -o /dev/null -D - -X OPTIONS \
+  -H "Origin: https://example.org" \
+  -H "Access-Control-Request-Method: GET" \
+  -H "Access-Control-Request-Headers: range" \
+  https://idc-open-data.s3.amazonaws.com/e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
+```
+{% endcode %}
 
 ## Metadata
 

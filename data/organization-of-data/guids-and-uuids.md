@@ -30,19 +30,18 @@ Both versions of the instance are in both AWS and GCS buckets.
 {% code title="AWS bucket example" overflow="wrap" %}
 ```bash
 s5cmd --no-sign-request ls s3://idc-open-data/e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
-2023-04-09 11:49:55    3308170 5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
+2023/04/09 18:49:55           3308170  e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
 ```
 {% endcode %}
 
 {% code title="GCS bucket example" overflow="wrap" %}
 ```bash
 s5cmd --no-sign-request --endpoint-url https://storage.googleapis.com ls s3://idc-open-data/e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
-   3308170  2023-04-01T01:21:31Z  gs://idc-open-data/e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
-TOTAL: 1 objects, 3308402 bytes (3.16 MiB)
+2024/10/25 00:33:45           3308170  e127d258-37c2-47bb-a7d1-1faa7f47f47a/5dce0cf0-4694-4dff-8f9e-2785bf179267.dcm
 ```
 {% endcode %}
 
-Note that GCS and AWS bucket names are different. In fact, DICOM instance data is distributed across multiple buckets in both GCS and AWS. We will discuss obtaining GCS and AWS URLs more a little later.
+In this example the bucket has the same name in GCS and AWS, but that is not true of every bucket (see [Storage Buckets](files-and-metadata.md#storage-buckets)). In fact, DICOM instance data is distributed across multiple buckets in both GCS and AWS. We will discuss obtaining GCS and AWS URLs more a little later.
 
 {% hint style="info" %}
 It is possible that a series is revised, but one or more instances in the series are not revised. For example if a single instance in a series (assume the series has a uuid \<series\_uuid\_old>) is revised, that instance gets a new UUID, and there is implicitly a new version of the series, which gets a new UUID (call it \<series\_uuid\_new>). If an instance that is not revised has UUID \<invariant\_instance\_uuid>, then its corresponding file in cloud storage will the have name:\
@@ -55,13 +54,13 @@ Utilities like gsutil, s3 and s5cmd "understand" the implied hierarchy in these 
 
 {% code overflow="wrap" %}
 ```bash
-s5cmd --no-sign-request --endpoint-url https://storage.googleapis.com ls s3://public-datasets-idc/ee34c840-b0ca-4400-a6c8-c605cef17630/
-2023/04/01 03:00:34           1719696 18c206a6-2db4-45cd-89a2-e83273a38f42.dcm
-2023/04/01 03:00:36           3308402 21e5e9ce-01f5-4b9b-9899-a2cbb979b542.dcm
-2023/04/01 01:50:29          29477804 3cfc3da3-8389-49f6-a6ee-6ba6406f639e.dcm
-2023/04/01 01:50:27         214715792 428590a0-816c-4041-a3ae-676a68411794.dcm
-2023/04/01 03:00:30           2301902 57ff4432-c29d-4ccf-964c-0b421302add3.dcm
-2023/04/01 03:00:33           3540080 77ff406a-a236-4846-83dd-ae3bd7a6bc71.dcm
+s5cmd --no-sign-request --endpoint-url https://storage.googleapis.com ls s3://idc-open-data/ee34c840-b0ca-4400-a6c8-c605cef17630/
+2024/10/25 00:55:55           1719696  18c206a6-2db4-45cd-89a2-e83273a38f42.dcm
+2024/10/25 00:55:55           3308402  21e5e9ce-01f5-4b9b-9899-a2cbb979b542.dcm
+2024/10/25 00:55:55          29477804  3cfc3da3-8389-49f6-a6ee-6ba6406f639e.dcm
+2024/10/25 00:55:56         214715792  428590a0-816c-4041-a3ae-676a68411794.dcm
+2024/10/25 00:55:56           2301902  57ff4432-c29d-4ccf-964c-0b421302add3.dcm
+2024/10/25 00:55:56           3540080  77ff406a-a236-4846-83dd-ae3bd7a6bc71.dcm
 ```
 {% endcode %}
 
