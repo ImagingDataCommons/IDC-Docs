@@ -1,0 +1,80 @@
+name: Update front page statistics
+
+# Regenerates the "IDC in numbers" section of README.md from the index files
+# that idc-index-data publishes for each release, and opens a pull request when
+# the result differs from prod. The idc-index-data release workflow starts it
+# with a repository_dispatch event; start it by hand (Actions > Update front
+# page statistics > Run workflow) to refresh from the latest or a given release.
+
+on:
+  repository_dispatch:
+    types: [idc-index-data-release]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: idc-index-data release to read, such as 25.0.5 (leave empty for the latest)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: front-page-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: prod
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r .github/scripts/requirements.txt
+
+      - name: Download the index files
+        env:
+          RELEASE: ${{ github.event.client_payload.release || inputs.release || 'current' }}
+        run: |
+          if [[ ! "$RELEASE" =~ ^(current|[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Not an idc-index-data release: $RELEASE"
+            exit 1
+          fi
+          base="https://storage.googleapis.com/idc-index-data-artifacts/$RELEASE/release_artifacts"
+          mkdir -p "$RUNNER_TEMP/idc"
+          cd "$RUNNER_TEMP/idc"
+          for table in idc_index collections_index analysis_results_index version_metadata_index; do
+            curl -fsSL --retry 3 -O "$base/$table.parquet"
+            curl -fsSL --retry 3 -O "$base/$table.parquet.sha256"
+            sha256sum -c "$table.parquet.sha256"
+          done
+
+      - name: Regenerate the front page section
+        id: stats
+        run: |
+          python .github/scripts/update_front_page_stats.py \
+            --data-dir "$RUNNER_TEMP/idc" --readme README.md
+
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          base: prod
+          branch: automation/front-page-stats
+          delete-branch: true
+          add-paths: |
+            README.md
+            .gitbook/assets/idc-in-numbers-*.svg
+          commit-message: Update front page statistics for IDC v${{ steps.stats.outputs.idc_version }}
+          title: Update front page statistics for IDC v${{ steps.stats.outputs.idc_version }}
+          body: |
+            Regenerates the "IDC in numbers" section of the front page from idc-index-data release `${{ steps.stats.outputs.index_data_version }}` (IDC v${{ steps.stats.outputs.idc_version }}).
+
+            Opened by the [Update front page statistics](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) workflow. The section is produced by `.github/scripts/update_front_page_stats.py`; edit the script rather than the section, which is overwritten on every run.

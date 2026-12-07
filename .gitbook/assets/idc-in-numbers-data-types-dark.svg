@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="112" viewBox="0 0 720 112" role="img" font-family="Inter, system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Data in IDC by type</title>
+<text x="0" y="16" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Data in IDC by type</text>
+<text x="0" y="35" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Share of the 99.9 TB in release v25</text>
+<clipPath id="bar"><rect x="0" y="54" width="720" height="28" rx="4"/></clipPath>
+<g clip-path="url(#bar)">
+<rect x="0" y="54" width="210.9" height="28" fill="#338ced"/>
+<rect x="212.9" y="54" width="351.2" height="28" fill="#e76624"/>
+<rect x="566.1" y="54" width="153.9" height="28" fill="#00a888"/>
+</g>
+<text x="105.4" y="72" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">29%</text>
+<text x="388.5" y="72" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">49%</text>
+<text x="643.1" y="72" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="600">21%</text>
+<rect x="0" y="97" width="10" height="10" rx="2" fill="#338ced"/>
+<text x="16" y="106" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Radiology and other images</text>
+<rect x="217" y="97" width="10" height="10" rx="2" fill="#e76624"/>
+<text x="233" y="106" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Slide microscopy</text>
+<rect x="364.3" y="97" width="10" height="10" rx="2" fill="#00a888"/>
+<text x="380.3" y="106" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Annotations and derived data</text>
+</svg>

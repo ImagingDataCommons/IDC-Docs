@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" font-family="Inter, system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Growth of IDC</title>
+<text x="0" y="16" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Growth of IDC</text>
+<text x="0" y="35" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Size of today&#x27;s data by the release that added it</text>
+<line x1="28.9" y1="278" x2="323.3" y2="278" stroke="#c2c2c2" stroke-width="1"/>
+<text x="20.9" y="282" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="28.9" y1="223.5" x2="323.3" y2="223.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="20.9" y="227.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">25</text>
+<line x1="28.9" y1="169" x2="323.3" y2="169" stroke="#e7e7e7" stroke-width="1"/>
+<text x="20.9" y="173" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="28.9" y1="114.5" x2="323.3" y2="114.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="20.9" y="118.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">75</text>
+<line x1="28.9" y1="60" x2="323.3" y2="60" stroke="#e7e7e7" stroke-width="1"/>
+<text x="20.9" y="64" font-size="12" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<text x="28.9" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v1</text>
+<text x="76.9" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v5</text>
+<text x="137" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v10</text>
+<text x="197.1" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v15</text>
+<text x="257.2" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v20</text>
+<text x="317.3" y="296" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">v25</text>
+<path d="M28.9,276.4 L40.9,267.3 L52.9,267.3 L64.9,243 L76.9,237.7 L89,237.7 L101,232.4 L113,197.3 L125,191 L137,181.6 L149,181.5 L161.1,181.4 L173.1,181.4 L185.1,181.4 L197.1,179.9 L209.1,172.6 L221.1,166.2 L233.2,133.6 L245.2,106.3 L257.2,91.6 L269.2,87.3 L281.2,75.1 L293.2,74 L305.3,61.6 L317.3,60.1 L317.3,278 L28.9,278 Z" fill="#257de0" fill-opacity="0.1"/>
+<path d="M28.9,276.4 L40.9,267.3 L52.9,267.3 L64.9,243 L76.9,237.7 L89,237.7 L101,232.4 L113,197.3 L125,191 L137,181.6 L149,181.5 L161.1,181.4 L173.1,181.4 L185.1,181.4 L197.1,179.9 L209.1,172.6 L221.1,166.2 L233.2,133.6 L245.2,106.3 L257.2,91.6 L269.2,87.3 L281.2,75.1 L293.2,74 L305.3,61.6 L317.3,60.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="317.3" cy="60.1" r="4" fill="#257de0"/>
+<text x="325.3" y="64.1" font-size="12" fill="#191919" text-anchor="start" font-weight="600">99.9 TB</text>
+</svg>
