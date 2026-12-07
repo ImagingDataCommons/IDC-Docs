@@ -3,10 +3,13 @@
 
 The numbers come from the parquet files that idc-index-data publishes for each
 release. The script rewrites README.md from the "## IDC in numbers" heading up
-to the next "## " heading, and refreshes the rounded figures quoted in the
-Highlights list. Everything else in README.md is left as it is.
+to the next "## " heading, writes the section's charts as SVG files (one for
+GitBook's light theme and one for its dark theme) to .gitbook/assets, and
+refreshes the rounded figures quoted in the Highlights list. Everything else
+in README.md is left as it is.
 
     python update_front_page_stats.py --data-dir DIR [--readme README.md]
+                                      [--assets-dir DIR]
 
 DIR must hold idc_index.parquet, collections_index.parquet,
 analysis_results_index.parquet and version_metadata_index.parquet.
@@ -16,14 +19,15 @@ from __future__ import annotations
 
 import argparse
 import datetime
-import json
-import math
+import html
 import os
 import re
 import sys
 from pathlib import Path
 
 import duckdb
+
+import front_page_charts as charts
 
 SECTION_HEADING = "## IDC in numbers"
 
@@ -38,37 +42,39 @@ DERIVED_MODALITIES = (
 # Reader-facing names for DICOM Modality values in the chart. A modality
 # missing from this map is shown by its DICOM code.
 MODALITY_NAMES = {
-    "CT": "CT",
-    "MR": "MR",
     "PT": "PET",
-    "NM": "Nuclear medicine (NM)",
-    "MG": "Mammography (MG)",
-    "CR": "Computed radiography (CR)",
-    "DX": "Digital radiography (DX)",
-    "US": "Ultrasound (US)",
-    "XA": "X-ray angiography (XA)",
-    "RF": "Fluoroscopy (RF)",
-    "XC": "Photographs (XC)",
-    "SM": "Slide microscopy (SM)",
-    "SEG": "Segmentations (SEG)",
-    "SR": "Structured reports (SR)",
-    "ANN": "Microscopy annotations (ANN)",
-    "RTSTRUCT": "RT structure sets (RTSTRUCT)",
-    "RTDOSE": "RT dose (RTDOSE)",
-    "RTPLAN": "RT plans (RTPLAN)",
-    "M3D": "3D models (M3D)",
-    "PR": "Presentation states (PR)",
+    "NM": "Nuclear medicine",
+    "MG": "Mammography",
+    "CR": "Computed radiography",
+    "DX": "Digital radiography",
+    "US": "Ultrasound",
+    "XA": "X-ray angiography",
+    "RF": "Fluoroscopy",
+    "XC": "Photographs",
+    "SM": "Slide microscopy",
+    "SEG": "Segmentations",
+    "SR": "Structured reports",
+    "ANN": "Microscopy annotations",
+    "RTSTRUCT": "RT structure sets",
+    "RTDOSE": "RT dose",
+    "RTPLAN": "RT plans",
+    "M3D": "3D models",
+    "PR": "Presentation states",
 }
+
+# Data types, in a fixed order so that each keeps its chart color.
+TYPE_NAMES = {1: "Radiology and other images",
+              2: "Slide microscopy (pathology)",
+              3: "Annotations, segmentations and other derived data"}
+TYPE_SHORT_NAMES = {1: "Radiology and other images", 2: "Slide microscopy",
+                    3: "Annotations and derived data"}
+
+# Chart files are written to the assets folder as <ASSET_PREFIX>-<name>.svg,
+# with a -dark.svg twin for GitBook's dark theme.
+ASSET_PREFIX = "idc-in-numbers"
 
 # Longest list of new collections or analysis results spelled out by name.
 MAX_LISTED = 10
-
-# Chart colors: the first three slots of a categorical palette validated for
-# color-vision deficiency on light and dark backgrounds, one per data type
-# (1 radiology, 2 slide microscopy, 3 derived), and slot 1 for one-series
-# charts. A data type keeps its color from release to release.
-TYPE_COLORS = {1: "#257de0", 2: "#f47230", 3: "#00b894"}
-SERIES_COLOR = "#257de0"
 
 
 def connect(data_dir: Path) -> duckdb.DuckDBPyConnection:
@@ -188,26 +194,67 @@ def plural(n: int, word: str) -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
-def mermaid_init(theme_variables: dict) -> str:
-    return "%%{init: " + json.dumps({"themeVariables": theme_variables}) + "}%%"
+def modality_label(code: str) -> str:
+    return MODALITY_NAMES.get(code, code)
 
 
-def axis_max(x: float) -> int:
-    """Round up to a multiple of half a power of ten, so axes end on round ticks.
+def make_charts(s: dict) -> dict[str, dict[str, str]]:
+    """SVG text of each chart, per theme."""
+    v = s["version"]
+    modalities = [(modality_label(m), n) for m, n in s["by_modality"]]
+    out: dict[str, dict[str, str]] = {"data-types": {}, "modalities": {},
+                                      "growth": {}}
+    for name, theme in charts.THEMES.items():
+        out["data-types"][name] = charts.segmented_bar(
+            "Data in IDC by type",
+            f"Share of the {tb(s['tb'])} in release v{v}",
+            [(TYPE_SHORT_NAMES[t], size) for t, _, _, size in s["by_type"]],
+            theme, width=720)
+        out["modalities"][name] = charts.ranked_bars(
+            "Patients by kind of data",
+            "Top 10 DICOM modalities, number of patients",
+            modalities, theme)
+        out["growth"][name] = charts.growth_line(
+            "Growth of IDC",
+            "Size of today's data by the release that added it",
+            [(f"v{ver}", size) for ver, size in s["growth"]], "TB", theme,
+            height=charts.ranked_bars_height(len(modalities)))
+    return out
 
-    Value axes are given explicitly because Mermaid otherwise starts them at the
-    smallest value rather than at zero, which distorts bar lengths.
-    """
-    step = 10 ** math.floor(math.log10(x)) / 2 if x > 0 else 1
-    return max(1, int(math.ceil(x / step) * step))
+
+def alt_texts(s: dict) -> dict[str, str]:
+    """Alt text that carries each chart's data, for screen readers and agents."""
+    total = s["tb"]
+    by_type = "; ".join(f"{TYPE_NAMES[t]} {tb(size)} ({100 * size / total:.0f}%)"
+                        for t, _, _, size in s["by_type"])
+    modalities = "; ".join(
+        f"{modality_label(m)}{'' if modality_label(m) == m else f' ({m})'} {num(n)}"
+        for m, n in s["by_modality"])
+    growth = "; ".join(f"v{ver} {size:.1f}" for ver, size in s["growth"])
+    return {
+        "data-types": f"Segmented bar: share of the {tb(total)} in IDC "
+                      f"v{s['version']} by data type. {by_type}.",
+        "modalities": "Bar chart: number of patients with each kind of data, "
+                      f"top 10 DICOM modalities. {modalities}.",
+        "growth": "Line chart: cumulative size in TB of the data in IDC "
+                  f"v{s['version']}, by the release that added it. {growth}.",
+    }
 
 
-def render(s: dict) -> str:
+def figure(light: str, dark: str, alt: str) -> str:
+    return (f'<figure><picture><source srcset="{dark}"'
+            ' media="(prefers-color-scheme: dark)">'
+            f'<img src="{light}" alt="{html.escape(alt, quote=True)}"></picture>'
+            "</figure>")
+
+
+def render(s: dict, assets: dict[str, tuple[str, str]]) -> str:
     v = s["version"]
     released = f"{s['released']:%B} {s['released'].day}, {s['released'].year}"
-    type_names = {1: "Radiology and other images",
-                  2: "Slide microscopy (pathology)",
-                  3: "Annotations, segmentations and other derived data"}
+    alts = alt_texts(s)
+
+    def fig(name: str) -> str:
+        return figure(*assets[name], alts[name])
 
     out = [
         SECTION_HEADING,
@@ -222,52 +269,27 @@ def render(s: dict) -> str:
         "license that allows commercial use "
         "(see [Licensing and attribution](data/licensing.md))",
         "",
+        fig("data-types"),
+        "",
         "| Data type | Collections | Patients | Size |",
         "| --- | ---: | ---: | ---: |",
     ]
     for t, cols, patients, size in s["by_type"]:
-        out.append(f"| {type_names[t]} | {num(cols)} | {num(patients)} | {tb(size)} |")
+        out.append(f"| {TYPE_NAMES[t]} | {num(cols)} | {num(patients)} | {tb(size)} |")
     out += [
         "",
         "A collection or a patient can have data of more than one type, so the "
         "rows add up to more than the totals above.",
         "",
-        "```mermaid",
-        mermaid_init({f"pie{i}": TYPE_COLORS[t]
-                      for i, (t, *_) in enumerate(s["by_type"], 1)}),
-        "pie showData",
-        "    title Data in IDC by type (TB)",
-    ]
-    # Mermaid colors slices in the order given, so keep the type order.
-    for t, _, _, size in s["by_type"]:
-        out.append(f'    "{type_names[t]}" : {size:.1f}')
-    out += ["```", ""]
-
-    labels = ", ".join(f'"{MODALITY_NAMES.get(m, m)}"' for m, _ in s["by_modality"])
-    values = ", ".join(str(n) for _, n in s["by_modality"])
-    out += [
-        "```mermaid",
-        mermaid_init({"xyChart": {"plotColorPalette": SERIES_COLOR}}),
-        "xychart-beta horizontal",
-        '    title "Patients with each kind of data (top 10 DICOM modalities)"',
-        f"    x-axis [{labels}]",
-        f'    y-axis "Patients" 0 --> {axis_max(max(n for _, n in s["by_modality"]))}',
-        f"    bar [{values}]",
-        "```",
+        "{% columns %}",
+        "{% column %}",
+        fig("modalities"),
+        "{% endcolumn %}",
         "",
-    ]
-
-    versions = ", ".join(f'"v{ver}"' for ver, _ in s["growth"])
-    sizes = ", ".join(f"{size:.1f}" for _, size in s["growth"])
-    out += [
-        "```mermaid",
-        mermaid_init({"xyChart": {"plotColorPalette": SERIES_COLOR}}),
-        "xychart-beta",
-        '    title "Size of the current data by the release that added it (TB, cumulative)"',
-        f"    x-axis [{versions}]",
-        f'    y-axis "TB" 0 --> {axis_max(s["growth"][-1][1])}',
-        f"    line [{sizes}]",
-        "```",
+        "{% column %}",
+        fig("growth"),
+        "{% endcolumn %}",
+        "{% endcolumns %}",
         "",
     ]
 
@@ -325,6 +347,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
+    parser.add_argument("--assets-dir", type=Path,
+                        help="where to write the chart SVGs "
+                             "(default: .gitbook/assets next to the README)")
     args = parser.parse_args()
 
     con = connect(args.data_dir)
@@ -335,8 +360,21 @@ def main() -> None:
         " WHERE decode(key) = 'idc_index_data_version'",
         [str(args.data_dir / "idc_index.parquet")]).fetchone()
     data_version = row[0].split("-")[0] if row else "unknown"
+    assets_dir = args.assets_dir or args.readme.parent / ".gitbook" / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    assets = {}
+    for name, versions in make_charts(stats).items():
+        paths = []
+        for theme in ("light", "dark"):
+            suffix = "" if theme == "light" else "-dark"
+            path = assets_dir / f"{ASSET_PREFIX}-{name}{suffix}.svg"
+            path.write_text(versions[theme], encoding="utf-8")
+            paths.append(os.path.relpath(path, args.readme.parent))
+        assets[name] = tuple(paths)
+
     text = args.readme.read_text(encoding="utf-8")
-    new_text = update_highlights(replace_section(text, render(stats)), stats)
+    new_text = update_highlights(replace_section(text, render(stats, assets)),
+                                 stats)
     args.readme.write_text(new_text, encoding="utf-8")
 
     print(f"IDC v{stats['version']} (idc-index-data {data_version}): README.md "

@@ -69,7 +69,9 @@ jobs:
           base: prod
           branch: automation/front-page-stats
           delete-branch: true
-          add-paths: README.md
+          add-paths: |
+            README.md
+            .gitbook/assets/idc-in-numbers-*.svg
           commit-message: Update front page statistics for IDC v${{ steps.stats.outputs.idc_version }}
           title: Update front page statistics for IDC v${{ steps.stats.outputs.idc_version }}
           body: |

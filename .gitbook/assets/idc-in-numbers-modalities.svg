@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" font-family="Inter, system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Patients by kind of data</title>
+<text x="0" y="16" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Patients by kind of data</text>
+<text x="0" y="35" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Top 10 DICOM modalities, number of patients</text>
+<text x="153.1" y="65.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Segmentations</text>
+<path d="M163.1,54 H326.2 A4,4 0 0 1 330.2,58 V65 A4,4 0 0 1 326.2,69 H163.1 Z" fill="#257de0"/>
+<text x="336.2" y="65.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">43,824</text>
+<text x="153.1" y="90.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">CT</text>
+<path d="M163.1,79 H309.8 A4,4 0 0 1 313.8,83 V90 A4,4 0 0 1 309.8,94 H163.1 Z" fill="#257de0"/>
+<text x="319.8" y="90.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">39,512</text>
+<text x="153.1" y="115.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Structured reports</text>
+<path d="M163.1,104 H270 A4,4 0 0 1 274,108 V115 A4,4 0 0 1 270,119 H163.1 Z" fill="#257de0"/>
+<text x="280" y="115.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">29,065</text>
+<text x="153.1" y="140.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Slide microscopy</text>
+<path d="M163.1,129 H245.5 A4,4 0 0 1 249.5,133 V140 A4,4 0 0 1 245.5,144 H163.1 Z" fill="#257de0"/>
+<text x="255.5" y="140.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">22,646</text>
+<text x="153.1" y="165.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Mammography</text>
+<path d="M163.1,154 H224 A4,4 0 0 1 228,158 V165 A4,4 0 0 1 224,169 H163.1 Z" fill="#257de0"/>
+<text x="234" y="165.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">17,026</text>
+<text x="153.1" y="190.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">MR</text>
+<path d="M163.1,179 H190.6 A4,4 0 0 1 194.6,183 V190 A4,4 0 0 1 190.6,194 H163.1 Z" fill="#257de0"/>
+<text x="200.6" y="190.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">8,259</text>
+<text x="153.1" y="215.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Microscopy annotations</text>
+<path d="M163.1,204 H180.9 A4,4 0 0 1 184.9,208 V215 A4,4 0 0 1 180.9,219 H163.1 Z" fill="#257de0"/>
+<text x="190.9" y="215.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">5,713</text>
+<text x="153.1" y="240.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">RT structure sets</text>
+<path d="M163.1,229 H175.3 A4,4 0 0 1 179.3,233 V240 A4,4 0 0 1 175.3,244 H163.1 Z" fill="#257de0"/>
+<text x="185.3" y="240.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">4,256</text>
+<text x="153.1" y="265.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">PET</text>
+<path d="M163.1,254 H169 A4,4 0 0 1 173,258 V265 A4,4 0 0 1 169,269 H163.1 Z" fill="#257de0"/>
+<text x="179" y="265.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">2,587</text>
+<text x="153.1" y="290.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400">Computed radiography</text>
+<path d="M163.1,279 H166.4 A3.3,3.3 0 0 1 169.7,282.3 V290.7 A3.3,3.3 0 0 1 166.4,294 H163.1 Z" fill="#257de0"/>
+<text x="175.7" y="290.5" font-size="12" fill="#666666" text-anchor="start" font-weight="400">1,713</text>
+<line x1="163.1" y1="50" x2="163.1" y2="298" stroke="#c2c2c2" stroke-width="1"/>
+</svg>
