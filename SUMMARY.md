@@ -20,6 +20,10 @@
 
 ## Introduction
 
+```yaml
+hidden: true
+```
+
 * [Features](introduction/features.md)
 * [Google Cloud Platform (GCP)](introduction/google-cloud-platform/README.md)
   * [Getting started with GCP](introduction/google-cloud-platform/getting-started-with-gcp.md)

@@ -10,7 +10,71 @@ Please refer to the license and terms of use, which are defined in the `license_
 
 <figure><img src="../.gitbook/assets/image (55).png" alt=""><figcaption></figcaption></figure>
 
-## V25 - Oct 2026
+## v26 - Dec 2026
+
+### v26
+
+_Changes since v25. Patient, series and instance counts compare `dicom_all` in v25 and v26._
+
+|                         | Count |
+| ----------------------- | ----: |
+| New collections         |     3 |
+| New analysis results    |     2 |
+| Updated collections     |     3 |
+| Clinical tables added   |     1 |
+| Clinical tables updated |     1 |
+
+#### New Collections
+
+| Collection     | Program         | Cancer Type                                                                  | Modality | Patients | Series | Source                     |
+| -------------- | --------------- | ---------------------------------------------------------------------------- | -------- | -------: | -----: | -------------------------- |
+| ALCHEMIST-ALCH | NCTN            | Non-Small Cell Carcinoma, Lung Adenocarcinoma, Lung Squamous Cell Carcinoma  | SM       |    1,175 |  1,349 | NCI Genomic Data Commons   |
+| CCG-CUPP       | NIH Initiatives | Adenocarcinoma, Squamous Cell Carcinoma, Carcinoma, Neuroendocrine Carcinoma | SM       |      272 |    291 | NCI Genomic Data Commons   |
+| ExACT          | Community       | Anal Cancer                                                                  | MR       |       30 |    179 | The Cancer Imaging Archive |
+
+**ALCHEMIST-ALCH** ([IDC Portal](https://portal.imaging.datacommons.cancer.gov/explore/filters/?collection_id=alchemist_alch) | [DOI 10.5281/zenodo.19680814](https://doi.org/10.5281/zenodo.19680814)) — DICOM converted whole slide images of H\&E-stained, formalin-fixed paraffin-embedded tumor tissue sections from 1,175 participants with non-small cell lung cancer in the screening trial of the Adjuvant Lung Cancer Enrichment Marker Identification and Sequencing Trial (ALCHEMIST), an NCI National Clinical Trials Network (NCTN) study. The collection includes 1,349 slides. The original Aperio SVS slide images were obtained from the GDC and converted to DICOM Slide Microscopy format.
+
+**CCG-CUPP** ([IDC Portal](https://portal.imaging.datacommons.cancer.gov/explore/filters/?collection_id=ccg_cupp) | [DOI 10.5281/zenodo.19680800](https://doi.org/10.5281/zenodo.19680800)) — DICOM converted whole slide images of H\&E-stained tissue sections from 272 subjects in the Cancers of Unknown Primary Project (CUPP) of the NCI Center for Cancer Genomics (CCG), which characterizes cancers whose primary site could not be determined. The collection includes 291 slides: 273 of tumor tissue and 18 of normal tissue. The original Aperio SVS slide images were obtained from the GDC and converted to DICOM Slide Microscopy format.
+
+**ExACT** ([IDC Portal](https://portal.imaging.datacommons.cancer.gov/explore/filters/?collection_id=exact) | [DOI 10.7937/2023.na2x-j031](https://doi.org/10.7937/2023.na2x-j031)) — Pelvic MRI of 30 patients with newly diagnosed anal cancer, assembled for the Expert Anal Cancer Consensus Staging (ExACT) study, which asks an expert panel of radiologists and radiation oncologists from the Anal Staging Subgroup of the International Rare Cancer Incentive (IRCI) to assign a TNM stage and identify the sites of involved lymph nodes on each case, using a standardised proforma. Every case has axial T2-weighted TSE and diffusion-weighted imaging; nearly all also have sagittal T2-weighted TSE, axial T1-weighted TSE and an ADC map, and half have high-resolution small-field-of-view T2-weighted TSE. Formerly limited-access, the collection was made public by TCIA in November 2026.
+
+#### New Analysis Results
+
+| Analysis Result       | Program    | Cancer Type                                                                                             | Modality    | Subjects | Series | Source                   |
+| --------------------- | ---------- | ------------------------------------------------------------------------------------------------------- | ----------- | -------: | -----: | ------------------------ |
+| CPTAC-CMB-CT-Seg      | CMB, CPTAC | Acute Myeloid Leukemia, Breast Invasive Carcinoma, Colorectal Cancer, Gastroesophageal Cancer, +13 more | SEG, SR     |      574 | 70,698 | NCI Imaging Data Commons |
+| VHP-WholeBody-Volumes | NLM        | Normal (non-cancer)                                                                                     | CT, REG, XC |        2 |     22 | NCI Imaging Data Commons |
+
+**CPTAC-CMB-CT-Seg** ([IDC Portal](https://portal.imaging.datacommons.cancer.gov/explore/filters/?analysis_results_id=CPTAC-CMB-CT-Seg) | [DOI 10.5281/zenodo.23825858](https://doi.org/10.5281/zenodo.23825858)) — This dataset contributes automatically generated volumetric segmentations of anatomical structures, and first-order and shape radiomics features for each segmented structure, for 3,035 CT series from 18 collections of the Clinical Proteomic Tumor Analysis Consortium (CPTAC) and the Cancer Moonshot Biobank (CMB) in IDC. Every series was processed with ten MOOSE v3.2.2 clinical CT models and two TotalSegmentator v2.18.0 tasks. Each result is a DICOM Segmentation object, with its structures coded in SNOMED CT, and a DICOM Structured Report (TID 1500) holding the radiomics features of each segment. The segmentations were not reviewed by experts.
+
+**VHP-WholeBody-Volumes** ([IDC Portal](https://portal.imaging.datacommons.cancer.gov/explore/filters/?analysis_results_id=VHP-WholeBody-Volumes) | [DOI 10.5281/zenodo.24544425](https://doi.org/10.5281/zenodo.24544425)) — This analysis result adds continuous whole-body volumes, reconstructed from the images of the [NLM-Visible-Human-Project](https://doi.org/10.5281/zenodo.12690049) collection in IDC, for the female and the male subject: whole-body CT, stitched into one volume from the 2–3 CT series in which each body was scanned, on two in-plane grids; and colour cryosection volumes at 1 mm, made from the full-colour cryosection photographs, as acquired, realigned between sections, and realigned and placed near the CT, with a Spatial Registration object relating them to the CT.
+
+#### Updated Collections
+
+| Collection                    | Change                                                                         | Patients (delta) | Series (delta) | Instances (delta) | Modality       | DOI                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------ | ---------------: | -------------: | ----------------: | -------------- | ------------------------------------------------------------------------------ |
+| BREAST-DIAGNOSIS              | 429 series and 105,050 instances added; adds CT, MG, MR, PT                    |              +88 |           +429 |          +105,050 | CT, MG, MR, PT | [10.7937/k9/tcia.2015.sdnrqxxr](https://doi.org/10.7937/k9/tcia.2015.sdnrqxxr) |
+| CPTAC-CM                      | 78 series and 20,277 instances added                                           |               +3 |            +78 |           +20,277 | CT, MR, PT, SM | [10.7937/k9/tcia.2018.odu24gze](https://doi.org/10.7937/k9/tcia.2018.odu24gze) |
+| CT4Harmonization-Multicentric | 206 series and 35,432 instances added; 206 series and 35,424 instances removed |                0 |              0 |                +8 | CT, SEG        | [10.7937/m0pb-bh69](https://doi.org/10.7937/m0pb-bh69)                         |
+
+**TCIA updates.** Three TCIA collections change in v26, ingested, like the new ExACT, as TCIA delivered them: DICOM, no conversion. Only CPTAC-CM's change is purely additive.
+
+**CPTAC-CM** ([TCIA version 12](https://doi.org/10.7937/k9/tcia.2018.odu24gze)) gains CT for 5 patients: 78 series, 20,277 instances, all new. TCIA's version 12 also adds 87 pathology cases; those are SVS slides, which reach IDC through its own DICOM conversion, not through this TCIA update.
+
+**CT4Harmonization-Multicentric is corrected, and some of its series are replaced** ([TCIA version 2](https://doi.org/10.7937/m0pb-bh69)). In 103 of its 1,378 studies the CT and its liver segmentation are re-issued. The 100 segmentations from center H2 were misaligned with their CT and have been regenerated, and three CT series that had lost slices in the original data preparation (1, 1 and 6) are complete again. TCIA gave every re-issued series new series and instance UIDs, including the 100 H2 CTs, whose images are otherwise unchanged, so the 206 series published in v25 are removed and 206 new ones take their place, one for one. Study UIDs are unchanged; a series UID taken from v25 for one of these studies no longer resolves.
+
+**BREAST-DIAGNOSIS is back** ([TCIA version 2](https://doi.org/10.7937/k9/tcia.2015.sdnrqxxr)). Its images were withdrawn on 2026-10-27 at TCIA's request (see the v25 post-release changes); TCIA's corrected version restores all 88 patients: 429 series, 105,050 instances of breast MR, mammography and PET/CT. TCIA corrected every file and changed every series UID, so series UIDs from earlier IDC releases do not carry over. The [DICOM-SR-Breast-Clinical](https://doi.org/10.7937/tcia.2019.wgllssg1) SRs, which stayed in IDC throughout, share their study UIDs with the restored images and sit alongside them again.
+
+#### Clinical Tables
+
+_Tables in the `idc_v26_clinical` BigQuery dataset compared with `idc_v25_clinical`. A table is updated when its content changed._
+
+| Collection or Analysis Result | Added            | Updated                              | Removed |
+| ----------------------------- | ---------------- | ------------------------------------ | ------- |
+| ExACT                         | `exact_clinical` | —                                    | —       |
+| LDCT-and-Projection-data      | —                | `ldct_and_projection_data_chest_v11` | —       |
+
+## v25 - Oct 2026
 
 | Text                     | Count |
 | ------------------------ | ----: |
