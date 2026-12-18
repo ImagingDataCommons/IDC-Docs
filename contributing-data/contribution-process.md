@@ -1,5 +1,9 @@
 # Contribution process
 
+{% hint style="info" %}
+**Not sure how your data can come into IDC?** The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data, and drafts your first email to IDC.
+{% endhint %}
+
 This page describes how a contribution made directly to IDC proceeds, from the first email to publication. Before you start, check the [Requirements](requirements.md).
 
 ## Steps

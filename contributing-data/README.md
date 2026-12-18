@@ -1,5 +1,9 @@
 # Contributing data
 
+{% hint style="info" %}
+**Not sure how your data can come into IDC?** The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data, and drafts your first email to IDC.
+{% endhint %}
+
 IDC hosts public, de-identified cancer imaging data and image-derived data, all in DICOM format. This page explains the ways data gets into IDC. The pages in this section cover:
 
 * [Requirements](requirements.md): what IDC requires of a contribution

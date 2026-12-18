@@ -1,5 +1,9 @@
 # Requirements
 
+{% hint style="info" %}
+**Not sure how your data can come into IDC?** The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data, and drafts your first email to IDC.
+{% endhint %}
+
 IDC stakeholders decide which contributions are accepted. They are the IDC team leads, project managers and federal leads. Every contribution is reviewed individually, and acceptance is not guaranteed.
 
 ## Public access and license
