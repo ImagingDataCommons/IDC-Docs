@@ -15,6 +15,24 @@ Once your data is in IDC:
 * LLM assistants can find it, select subsets of it and generate download commands through the [IDC MCP server and agent skill](../agents/README.md)
 * the dataset has a DOI and can be cited, and every file carries that DOI, so users of your data are pointed to the citation
 
+## Find your route
+
+The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data and, for the routes that start with an email to IDC, drafts that email for you. The table gives the same answers in short.
+
+| Your data | Route |
+| --- | --- |
+| Annotations or analysis results for images already in IDC | [Directly to IDC](#directly-to-idc) |
+| New pathology slides that you can de-identify, or that are de-identified already | [Directly to IDC](#directly-to-idc) |
+| New radiology images in DICOM | [Through TCIA](#through-tcia) |
+| New pathology slides that you cannot de-identify | [Through TCIA](#through-tcia) |
+| New radiology images in another format, such as NIfTI, NRRD, PNG or JPEG | IDC cannot take them. See [DICOM format](requirements.md#dicom-format) |
+| New images of another kind | Email IDC first |
+| A public dataset made by others | [Suggest it to IDC](#suggest-an-existing-dataset) |
+
+On every route, the data must be public, to anyone, from the day IDC releases it. IDC cannot host data that needs registration, approval or a data use agreement. If the data must wait until your paper is published, see [Data that must wait for a paper](requirements.md#data-that-must-wait-for-a-paper).
+
+If your situation does not fit these routes, email [support+submissions@canceridc.dev](mailto:support+submissions@canceridc.dev) and describe your data.
+
 ## Ways data gets into IDC
 
 There are three routes:
@@ -49,7 +67,9 @@ flowchart LR
 
 [TCIA](https://www.cancerimagingarchive.net/) works with data submitters to de-identify, curate and publish cancer imaging collections, and assigns each one a DOI. IDC is the only place to download the public DICOM collections that TCIA publishes. A collection submitted through TCIA reaches IDC users this way.
 
-TCIA also accepts and distributes data that is not in DICOM, which IDC does not host. If your data cannot be converted to DICOM, TCIA may be the better route. Contact TCIA directly for its submission process.
+New radiology images go through TCIA, because TCIA is currently the only entity IDC recognizes as qualified to de-identify DICOM radiology (see [De-identification](requirements.md#de-identification)). Pathology slides that you cannot de-identify yourself can go through TCIA too. TCIA may publish them in their original format, and IDC can then convert the public release to DICOM.
+
+TCIA also accepts and distributes data that is not in DICOM, which IDC does not host. This includes radiology images that are no longer in DICOM, such as images converted to NIfTI or NRRD, which IDC cannot take (see [DICOM format](requirements.md#dicom-format)). Contact TCIA directly for its submission process.
 
 TCIA is one route, not the only one. If you have annotations or analysis results for images already in IDC, contribute them [directly to IDC](#directly-to-idc) instead.
 
@@ -57,7 +77,7 @@ TCIA is one route, not the only one. If you have annotations or analysis results
 
 You can contribute two kinds of data directly:
 
-* **Original collections**, meaning images that are not yet in IDC. IDC prioritizes NCI-funded driving projects and selected initiatives. Other strong datasets can be proposed and are reviewed case by case, without a guarantee of acceptance.
+* **Original collections**, meaning images that are not yet in IDC. Today these are mostly digital pathology slides that are already de-identified, or that you can de-identify yourself; new radiology goes [through TCIA](#through-tcia). Clinical data that accompanies the images can be contributed with them (see [Clinical data](contribution-process.md#clinical-data)). IDC prioritizes NCI-funded driving projects and selected initiatives. Other strong datasets can be proposed and are reviewed case by case, without a guarantee of acceptance.
 * **Derived data for images already in IDC**: expert annotations, segmentations and other results produced by ML models, radiomics features, quality labels and similar. Anyone may apply. Acceptance depends on the value of the contribution. IDC's capacity limits how many contributions it can take on and when.
 
 {% hint style="info" %}
