@@ -1,5 +1,9 @@
 # Annotating images in IDC
 
+{% hint style="info" %}
+**Not sure how your data can come into IDC?** The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data, and drafts your first email to IDC.
+{% endhint %}
+
 This page is for anyone who annotates or analyzes images that are already in IDC and plans to contribute the results: manual annotations, and results such as segmentations made by ML models or radiomics features. The practices below make conversion to DICOM possible and avoid rework. They are easiest to follow if you plan for them before you start annotating.
 
 Tracking the images by their DICOM UIDs is a [requirement](requirements.md#annotations-of-images-in-idc): without the UIDs, IDC cannot link your results to the images they describe.

@@ -1,5 +1,9 @@
 # Preparing data in DICOM
 
+{% hint style="info" %}
+**Not sure how your data can come into IDC?** The [IDC submission helper](https://imagingdatacommons.github.io/submission-helper/) asks up to four questions, names the route that fits your data, and drafts your first email to IDC.
+{% endhint %}
+
 {% hint style="warning" %}
 Converting data to DICOM is currently not easy. Please get in touch with IDC before you spend much time on conversion. IDC is happy for you to do the conversion yourself and will advise and guide you. Conversion results that have issues may need to be redone, and we do not want to waste your time.
 {% endhint %}
